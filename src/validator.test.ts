@@ -3,21 +3,25 @@
 import validarChamado from './validator';
 
 describe('Suíte de Testes - Validador de Chamados (Service Desk)', () => {
-    
     test('Deve validar com sucesso um chamado com título preenchido', () => {
-        const resultado = validarChamado("Erro de conexão com o banco MySQL");
+        const resultado = validarChamado ("Erro de conexão com o banco MySQL");
         expect(resultado).toBe(true);
     });
 
-    test('Deve lançar erro se o título do chamado for vazio', () => {
-        expect(() => {
-            validarChamado("");
-        }).toThrow("O título do chamado não pode ser vazio.");
+    test('Deve aceitar um título no limite mínimo de 5 caracteres', () => {
+        expect(validarChamado ("Ajuda")).toBe(true);
     });
 
-    test('Deve lançar erro se o título for composto apenas por espaços em branco', () => {
-        expect(() => {
-            validarChamado("   ");
-        }).toThrow("O título do chamado não pode ser vazio.");
+    test('Deve rejeitar título vazio ou apenas com espaços', () => {
+        expect(validarChamado (" ")).toBe (false);
+    });
+
+    test('Deve rejeitar título menor que 5 caracteres', () => {
+        expect(validarChamado ("Bug")).toBe(false);
+    });
+
+    test('Deve rejeitar titulo maior que 100 caracteres', () => {
+        const longTitle = 'a'.repeat(101);
+        expect(validarChamado (longTitle)).toBe(false);
     });
 });
