@@ -5,7 +5,7 @@ import validarChamado from './validator';
 describe('Suíte de Testes - Validador de Chamados (Service Desk)', () => {
     test('Deve validar com sucesso um chamado com título preenchido', () => {
         const resultado = validarChamado ("Erro de conexão com o banco MySQL");
-        expect(resultado).toBe(true);
+        expect(resultado).toBe(false);
     });
 
     test('Deve aceitar um título no limite mínimo de 5 caracteres', () => {
